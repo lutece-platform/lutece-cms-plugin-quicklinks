@@ -36,6 +36,8 @@ package fr.paris.lutece.plugins.quicklinks.business.portlet;
 import fr.paris.lutece.portal.business.portlet.IPortletInterfaceDAO;
 import fr.paris.lutece.portal.business.portlet.Portlet;
 
+import java.util.List;
+
 /**
  * IQuicklinksPortletDAO
  */
@@ -86,4 +88,13 @@ public interface IQuicklinksPortletDAO extends IPortletInterfaceDAO
      *            A portlet
      */
     void store( Portlet portlet );
+
+    /**
+     * Find the identifiers of the portlets that show a quicklinks
+     *
+     * @param nIdQuicklinks
+     *            the id of the quicklinks
+     * @return the portlet identifiers
+     */
+    List<Integer> selectPortletIdsByIdQuicklinks( int nIdQuicklinks );
 }

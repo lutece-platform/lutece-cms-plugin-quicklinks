@@ -35,6 +35,7 @@ package fr.paris.lutece.plugins.quicklinks.business;
 
 import java.util.Collection;
 
+import fr.paris.lutece.plugins.quicklinks.business.portlet.QuicklinksPortletHome;
 import fr.paris.lutece.portal.service.plugin.Plugin;
 import jakarta.enterprise.inject.spi.CDI;
 import fr.paris.lutece.util.ReferenceList;
@@ -98,6 +99,7 @@ public class QuicklinksHome
     public static void update( Quicklinks quicklinks, Plugin plugin )
     {
         _dao.store( quicklinks, plugin );
+        QuicklinksPortletHome.invalidateByIdQuicklinks( quicklinks.getId( ) );
     }
 
     /**

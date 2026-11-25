@@ -109,4 +109,19 @@ public class QuicklinksPortletHome extends PortletHome
     {
         return _dao.selectCountPortletByIdQuicklinks( nIdQuicklinks );
     }
+
+    /**
+     * Invalidates the cached content of every portlet that shows a quicklinks, after a change of the quicklinks or of one of
+     * its entries
+     *
+     * @param nIdQuicklinks
+     *            the id of the quicklinks
+     */
+    public static void invalidateByIdQuicklinks( int nIdQuicklinks )
+    {
+        for ( Integer nIdPortlet : _dao.selectPortletIdsByIdQuicklinks( nIdQuicklinks ) )
+        {
+            invalidate( nIdPortlet );
+        }
+    }
 }

@@ -36,6 +36,7 @@ package fr.paris.lutece.plugins.quicklinks.business;
 import java.util.ArrayList;
 import java.util.Collection;
 
+import fr.paris.lutece.plugins.quicklinks.business.portlet.QuicklinksPortletHome;
 import fr.paris.lutece.portal.service.plugin.Plugin;
 import jakarta.enterprise.inject.spi.CDI;
 import fr.paris.lutece.portal.service.util.AppLogService;
@@ -133,6 +134,7 @@ public final class EntryHome
         _dao.insert( entry, plugin );
 
         entry.createSpecificParameters( plugin );
+        QuicklinksPortletHome.invalidateByIdQuicklinks( entry.getIdQuicklinks( ) );
 
         return entry;
     }
@@ -171,6 +173,7 @@ public final class EntryHome
         _dao.delete( nId, plugin );
 
         entryOld.removeSpecificParameters( plugin );
+        QuicklinksPortletHome.invalidateByIdQuicklinks( entryOld.getIdQuicklinks( ) );
     }
 
     /**
@@ -220,6 +223,7 @@ public final class EntryHome
         _dao.store( entry, plugin );
 
         entry.updateSpecificParameters( plugin );
+        QuicklinksPortletHome.invalidateByIdQuicklinks( entry.getIdQuicklinks( ) );
     }
 
     /**

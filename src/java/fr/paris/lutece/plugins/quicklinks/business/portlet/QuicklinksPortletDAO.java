@@ -35,6 +35,9 @@ package fr.paris.lutece.plugins.quicklinks.business.portlet;
 
 import fr.paris.lutece.portal.business.portlet.Portlet;
 import fr.paris.lutece.util.sql.DAOUtil;
+
+import java.util.ArrayList;
+import java.util.List;
 import jakarta.enterprise.context.ApplicationScoped;
 
 /**
@@ -47,6 +50,7 @@ public final class QuicklinksPortletDAO implements IQuicklinksPortletDAO
     private static final String SQL_QUERY_SELECT = "SELECT id_portlet , id_quicklinks FROM quicklinks_portlet WHERE id_portlet = ? ";
     private static final String SQL_QUERY_SELECT_COUNT_PORTLET_BY_ID_QUICKLINKS = "SELECT COUNT(id_portlet) "
             + "FROM quicklinks_portlet WHERE id_quicklinks = ? ";
+    private static final String SQL_QUERY_SELECT_PORTLET_IDS_BY_ID_QUICKLINKS = "SELECT id_portlet FROM quicklinks_portlet WHERE id_quicklinks = ? ";
     private static final String SQL_QUERY_UPDATE = "UPDATE quicklinks_portlet SET id_portlet = ?, id_quicklinks = ? WHERE id_portlet = ? ";
     private static final String SQL_QUERY_DELETE = "DELETE FROM quicklinks_portlet WHERE id_portlet= ? ";
 
@@ -134,6 +138,27 @@ public final class QuicklinksPortletDAO implements IQuicklinksPortletDAO
         }
 
         return nCountPortlet;
+    }
+
+    /**
+     * {@inheritDoc}
+     */
+    @Override
+    public List<Integer> selectPortletIdsByIdQuicklinks( int nIdQuicklinks )
+    {
+        List<Integer> listIds = new ArrayList<>( );
+        try ( DAOUtil daoUtil = new DAOUtil( SQL_QUERY_SELECT_PORTLET_IDS_BY_ID_QUICKLINKS ) )
+        {
+            daoUtil.setInt( 1, nIdQuicklinks );
+            daoUtil.executeQuery( );
+
+            while ( daoUtil.next( ) )
+            {
+                listIds.add( daoUtil.getInt( 1 ) );
+            }
+        }
+
+        return listIds;
     }
 
     /**
