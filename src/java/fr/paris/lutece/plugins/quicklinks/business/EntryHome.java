@@ -121,9 +121,7 @@ public final class EntryHome
     public static IEntry create( IEntry entry, Plugin plugin )
     {
         // Move down all orders in new list
-        for ( IEntry entryChangeOrder : ( entry.getIdParent( ) == 0 )
-                ? findByQuicklinksId( entry.getIdQuicklinks( ), plugin )
-                : findByParentId( entry.getIdParent( ), plugin ) )
+        for ( IEntry entryChangeOrder : findSiblings( entry.getIdQuicklinks( ), entry.getIdParent( ), plugin ) )
         {
             if ( entryChangeOrder.getIdOrder( ) >= entry.getIdOrder( ) )
             {
@@ -150,9 +148,7 @@ public final class EntryHome
         IEntry entryOld = findByPrimaryKey( nId, plugin );
 
         // Move up all orders in old list
-        for ( IEntry entryChangeOrder : ( entryOld.getIdParent( ) == 0 )
-                ? findByQuicklinksId( entryOld.getIdQuicklinks( ), plugin )
-                : findByParentId( entryOld.getIdParent( ), plugin ) )
+        for ( IEntry entryChangeOrder : findSiblings( entryOld.getIdQuicklinks( ), entryOld.getIdParent( ), plugin ) )
         {
             if ( entryChangeOrder.getIdOrder( ) > entryOld.getIdOrder( ) )
             {
@@ -187,19 +183,7 @@ public final class EntryHome
         }
 
         // Move up all orders in old list
-        Collection<IEntry> listEntryMoveUp;
-
-        if ( entryOld.getIdParent( ) == 0 )
-        {
-            EntryFilter filter = new EntryFilter( );
-            filter.setIdQuicklinks( entryOld.getIdQuicklinks( ) );
-            filter.setIdParent( entryOld.getIdParent( ) );
-            listEntryMoveUp = findByFilter( filter, plugin );
-        }
-        else
-        {
-            listEntryMoveUp = findByParentId( entryOld.getIdParent( ), plugin );
-        }
+        Collection<IEntry> listEntryMoveUp = findSiblings( entryOld.getIdQuicklinks( ), entryOld.getIdParent( ), plugin );
 
         for ( IEntry entryChangeOrder : listEntryMoveUp )
         {
@@ -211,19 +195,7 @@ public final class EntryHome
         }
 
         // Move down all orders in new list
-        Collection<IEntry> listEntryMoveDown;
-
-        if ( ( entry.getIdParent( ) == 0 ) )
-        {
-            EntryFilter filter = new EntryFilter( );
-            filter.setIdQuicklinks( entry.getIdQuicklinks( ) );
-            filter.setIdParent( entry.getIdParent( ) );
-            listEntryMoveDown = findByFilter( filter, plugin );
-        }
-        else
-        {
-            listEntryMoveDown = findByParentId( entry.getIdParent( ), plugin );
-        }
+        Collection<IEntry> listEntryMoveDown = findSiblings( entry.getIdQuicklinks( ), entry.getIdParent( ), plugin );
 
         for ( IEntry entryChangeOrder : listEntryMoveDown )
         {
@@ -237,6 +209,29 @@ public final class EntryHome
         _dao.store( entry, plugin );
 
         entry.updateSpecificParameters( plugin );
+    }
+
+    /**
+     * Find the entries that share the parent given: the root entries of the quicklinks for the root parent (all the entries
+     * of the quicklinks would include the sub-entries, numbered per parent), the children of the parent otherwise
+     *
+     * @param nIdQuicklinks The {@link Quicklinks} identifier
+     * @param nIdParent     The parent identifier
+     * @param plugin        The {@link Plugin} using this data access service
+     * @return The entries of the same level
+     */
+    private static Collection<IEntry> findSiblings( int nIdQuicklinks, int nIdParent, Plugin plugin )
+    {
+        if ( nIdParent == ROOT_PARENT_ID )
+        {
+            EntryFilter filter = new EntryFilter( );
+            filter.setIdQuicklinks( nIdQuicklinks );
+            filter.setIdParent( ROOT_PARENT_ID );
+
+            return findByFilter( filter, plugin );
+        }
+
+        return findByParentId( nIdParent, plugin );
     }
 
     /**
