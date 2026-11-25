@@ -309,6 +309,7 @@ public class Quicklinks implements AdminWorkgroupResource, RBACResource, Cloneab
         quicklinks.setTitle( getTitle( ) );
         quicklinks.setType( getType( ) );
         quicklinks.setWorkgroup( getWorkgroup( ) );
+        quicklinks.setCssStyle( getCssStyle( ) );
 
         return quicklinks;
     }
