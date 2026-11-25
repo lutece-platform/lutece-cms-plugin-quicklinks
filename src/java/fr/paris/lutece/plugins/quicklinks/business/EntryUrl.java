@@ -285,8 +285,8 @@ public class EntryUrl extends Entry
             setTarget( strTarget );
         }
 
-        // Check description
-        if ( StringUtils.isNotEmpty( strDescription ) )
+        // Check description: an empty value clears it
+        if ( strDescription != null )
         {
             this.setDescription( strDescription );
         }

@@ -51,7 +51,7 @@ import fr.paris.lutece.test.LuteceTestCase;
 import fr.paris.lutece.test.mocks.MockHttpServletRequest;
 
 /**
- * Modification of a URL entry: an empty file field keeps the image.
+ * Modification of a URL entry: an empty file field keeps the image, an empty description is saved.
  */
 public class EntryUrlParametersTest extends LuteceTestCase
 {
@@ -92,6 +92,16 @@ public class EntryUrlParametersTest extends LuteceTestCase
         assertNull( entry.setSpecificParameters( request( "description", null ) ) );
 
         assertArrayEquals( IMAGE, entry.getImage( ), "a request without file part should keep the image" );
+    }
+
+    @Test
+    public void testDescriptionCanBeCleared( )
+    {
+        EntryUrl entry = storedEntry( );
+
+        assertNull( entry.setSpecificParameters( request( "", null ) ) );
+
+        assertEquals( "", entry.getDescription( ), "an empty description should be saved" );
     }
 
     private EntryUrl storedEntry( )
