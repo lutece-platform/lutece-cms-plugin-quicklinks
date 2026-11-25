@@ -177,6 +177,25 @@ public final class EntryHome
     }
 
     /**
+     * Count the sub-entries of an entry, at every level (removed with the entry)
+     * 
+     * @param nId    The identifier of the entry
+     * @param plugin The {@link Plugin} using this data access service
+     * @return the number of sub-entries
+     */
+    public static int countSubEntries( int nId, Plugin plugin )
+    {
+        int nCount = 0;
+
+        for ( IEntry child : findByParentId( nId, plugin ) )
+        {
+            nCount += 1 + countSubEntries( child.getId( ), plugin );
+        }
+
+        return nCount;
+    }
+
+    /**
      * Update The {@link Entry}
      * 
      * @param entry  The {@link Entry} to update

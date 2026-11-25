@@ -152,6 +152,7 @@ public class QuicklinksJspBean extends MVCAdminJspBean
     private static final String MESSAGE_STATE_ENABLED = "quicklinks.quicklinksState.enabled";
     private static final String MESSAGE_STATE_DISABLED = "quicklinks.quicklinksState.disabled";
     private static final String MESSAGE_CONFIRMATION_REMOVE_ENTRY = "quicklinks.message.confirmRemoveEntry";
+    private static final String MESSAGE_CONFIRMATION_REMOVE_ENTRY_WITH_SUB_ENTRIES = "quicklinks.message.confirmRemoveEntryWithSubEntries";
     private static final String MESSAGE_CONFIRMATION_REMOVE_QUICKLINKS = "quicklinks.message.confirmRemoveQuicklinks";
     private static final String MESSAGE_CONFIRMATION_DISABLE_QUICKLINKS = "quicklinks.message.confirmDisableQuicklinks";
     private static final String MESSAGE_CONFIRMATION_ENABLE_QUICKLINKS = "quicklinks.message.confirmEnableQuicklinks";
@@ -868,6 +869,19 @@ public class QuicklinksJspBean extends MVCAdminJspBean
         if ( entry == null )
         {
             return redirectMandatoryFields( request );
+        }
+
+        // the sub-entries are removed with the entry: the confirmation tells how many
+        int nSubEntries = EntryHome.countSubEntries( entry.getId( ), getPlugin( ) );
+
+        if ( nSubEntries > 0 )
+        {
+            UrlItem url = new UrlItem( getActionUrl( ACTION_REMOVE_ENTRY ) );
+            url.addParameter( PARAMETER_ENTRY_ID, entry.getId( ) );
+
+            return redirect( request, AdminMessageService.getMessageUrl( request, MESSAGE_CONFIRMATION_REMOVE_ENTRY_WITH_SUB_ENTRIES, new String [ ] {
+                    String.valueOf( nSubEntries )
+            }, url.getUrl( ), AdminMessage.TYPE_CONFIRMATION ) );
         }
 
         return redirectConfirmation( request, MESSAGE_CONFIRMATION_REMOVE_ENTRY, ACTION_REMOVE_ENTRY, PARAMETER_ENTRY_ID, entry.getId( ) );
