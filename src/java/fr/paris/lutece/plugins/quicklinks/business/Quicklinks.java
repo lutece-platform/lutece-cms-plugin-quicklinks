@@ -36,8 +36,13 @@ package fr.paris.lutece.plugins.quicklinks.business;
 import java.util.HashMap;
 import java.util.Locale;
 
+import org.apache.commons.lang3.StringUtils;
+
+import jakarta.servlet.http.HttpServletRequest;
+
 import fr.paris.lutece.portal.service.plugin.Plugin;
 import fr.paris.lutece.portal.service.rbac.RBACResource;
+import fr.paris.lutece.portal.service.security.SecurityService;
 import fr.paris.lutece.portal.service.util.AppLogService;
 import fr.paris.lutece.portal.service.workgroup.AdminWorkgroupResource;
 import fr.paris.lutece.util.xml.XmlUtil;
@@ -172,6 +177,25 @@ public class Quicklinks implements AdminWorkgroupResource, RBACResource, Cloneab
     public void setRoleKey( String strRoleKey )
     {
         this._strRoleKey = strRoleKey;
+    }
+
+    /**
+     * Tells whether the quicklinks can be shown to the user of the request: a quicklinks without role (or with the role
+     * {@value #ROLE_NONE}) is shown to everybody, a quicklinks with a role only to the users who have it, as the core does
+     * for the pages.
+     *
+     * @param request
+     *            The HTTP request
+     * @return true if the quicklinks can be shown
+     */
+    public boolean isVisible( HttpServletRequest request )
+    {
+        if ( SecurityService.isAuthenticationEnable( ) && StringUtils.isNotBlank( _strRoleKey ) && !ROLE_NONE.equals( _strRoleKey ) )
+        {
+            return SecurityService.getInstance( ).isUserInRole( request, _strRoleKey );
+        }
+
+        return true;
     }
 
     /**

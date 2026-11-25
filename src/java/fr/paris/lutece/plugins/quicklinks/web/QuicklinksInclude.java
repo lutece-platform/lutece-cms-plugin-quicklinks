@@ -44,8 +44,6 @@ import fr.paris.lutece.portal.service.i18n.I18nService;
 import fr.paris.lutece.portal.service.includes.PageInclude;
 import fr.paris.lutece.portal.service.plugin.Plugin;
 import fr.paris.lutece.portal.service.plugin.PluginService;
-import fr.paris.lutece.portal.service.security.LuteceUser;
-import fr.paris.lutece.portal.service.security.SecurityService;
 import fr.paris.lutece.portal.service.template.AppTemplateService;
 import fr.paris.lutece.portal.service.template.HtmlMarkup;
 import fr.paris.lutece.portal.service.util.AppPropertiesService;
@@ -102,6 +100,11 @@ public class QuicklinksInclude implements PageInclude
         // For each quicklinks, generate HTML code and put marker with the associated code in rootModel, as markup the page template writes as is
         for ( Quicklinks quicklinks : listQuicklinks )
         {
+            if ( !quicklinks.isVisible( request ) )
+            {
+                continue;
+            }
+
             rootModel.put( getQuicklinksMarkerPrefix( ) + String.valueOf( quicklinks.getId( ) ),
                     HtmlMarkup.of( getTemplateHtmlForQuicklinks( quicklinks, plugin, locale ) ) );
         }
@@ -178,17 +181,8 @@ public class QuicklinksInclude implements PageInclude
         filter.setType( QuicklinksType.INCLUDE );
         filter.setEnabled( true );
 
-        if ( SecurityService.isAuthenticationEnable( ) && ( request != null ) )
-        {
-            LuteceUser user = SecurityService.getInstance( ).getRegisteredUser( request );
-
-            if ( user != null )
-            {
-                String [ ] rolesUser = SecurityService.getInstance( ).getRolesByUser( user );
-                filter.setRoleKeys( rolesUser );
-            }
-        }
-
+        // the role of each quicklinks is checked by fillTemplate (Quicklinks.isVisible): a filter on the roles of the user would
+        // drop the quicklinks without role
         return filter;
     }
 }

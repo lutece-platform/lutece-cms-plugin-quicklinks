@@ -74,7 +74,7 @@ public class QuicklinksPortlet extends PortletHtmlContent
      *
      * @param request
      *            The HTTP Servlet request
-     * @return the html content, empty when the quicklinks is disabled
+     * @return the html content, empty when the quicklinks is disabled or restricted to a role the user does not have
      */
     @Override
     public String getHtmlContent( HttpServletRequest request )
@@ -84,7 +84,7 @@ public class QuicklinksPortlet extends PortletHtmlContent
 
         Quicklinks quicklinks = QuicklinksHome.findByPrimaryKey( getQuicklinksId( ), plugin );
 
-        if ( ( quicklinks == null ) || !quicklinks.isEnabled( ) )
+        if ( ( quicklinks == null ) || !quicklinks.isEnabled( ) || !quicklinks.isVisible( request ) )
         {
             return "";
         }
