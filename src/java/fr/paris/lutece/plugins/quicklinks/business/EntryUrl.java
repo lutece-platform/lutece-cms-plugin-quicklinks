@@ -302,13 +302,16 @@ public class EntryUrl extends Entry
 
         setUrl( strUrl );
 
-        // Check image
-        if ( bUpdateImage )
+        // Check image: an untouched file field is posted as an empty part, the stored image is kept
+        if ( bUpdateImage && ( request instanceof MultipartHttpServletRequest ) )
         {
-            MultipartHttpServletRequest mRequest = (MultipartHttpServletRequest) request;
-            MultipartItem item = mRequest.getFile( PARAMETER_IMAGE );
-            setImage( item.get( ) );
-            setImageMimeType( item.getContentType( ) );
+            MultipartItem item = ( (MultipartHttpServletRequest) request ).getFile( PARAMETER_IMAGE );
+
+            if ( ( item != null ) && ( item.getSize( ) > 0 ) )
+            {
+                setImage( item.get( ) );
+                setImageMimeType( item.getContentType( ) );
+            }
         }
 
         // Check display properties
