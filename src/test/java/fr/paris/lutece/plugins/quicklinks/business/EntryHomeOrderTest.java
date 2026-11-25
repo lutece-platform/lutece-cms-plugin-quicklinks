@@ -35,6 +35,7 @@ package fr.paris.lutece.plugins.quicklinks.business;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertNotNull;
+import static org.junit.jupiter.api.Assertions.assertNull;
 
 import java.security.SecureRandom;
 
@@ -48,7 +49,8 @@ import fr.paris.lutece.portal.service.plugin.PluginService;
 import fr.paris.lutece.test.LuteceTestCase;
 
 /**
- * Orders of the entries of a quicklinks: the entries are numbered per parent, a root entry only moves the other root entries.
+ * Orders of the entries of a quicklinks: the entries are numbered per parent, a root entry only moves the other root entries;
+ * removing an entry removes its sub-entries.
  */
 public class EntryHomeOrderTest extends LuteceTestCase
 {
@@ -107,6 +109,19 @@ public class EntryHomeOrderTest extends LuteceTestCase
         assertEquals( 1, order( d ), "the other root entry moves down" );
         assertEquals( 0, order( b ), "the first sub-entry keeps its order" );
         assertEquals( 1, order( c ), "the second sub-entry keeps its order" );
+    }
+
+    @Test
+    public void testRemovingAnEntryRemovesItsSubEntries( )
+    {
+        IEntry parent = create( "parent", EntryHome.ROOT_PARENT_ID, 0 );
+        IEntry child = create( "child", parent.getId( ), 0 );
+        IEntry grandChild = create( "grandChild", child.getId( ), 0 );
+
+        EntryHome.remove( parent.getId( ), _plugin );
+
+        assertNull( EntryHome.findByPrimaryKey( child.getId( ), _plugin ), "the sub-entry should be removed with its parent" );
+        assertNull( EntryHome.findByPrimaryKey( grandChild.getId( ), _plugin ), "the sub-entries should be removed recursively" );
     }
 
     private int order( IEntry entry )

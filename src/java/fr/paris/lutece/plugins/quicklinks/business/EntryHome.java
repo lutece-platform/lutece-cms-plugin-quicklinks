@@ -138,7 +138,7 @@ public final class EntryHome
     }
 
     /**
-     * Delete the {@link Entry} specified by identifier
+     * Delete the {@link Entry} specified by identifier, and its sub-entries
      * 
      * @param nId    The identifier
      * @param plugin The {@link Plugin} using this data access service
@@ -146,6 +146,17 @@ public final class EntryHome
     public static void remove( int nId, Plugin plugin )
     {
         IEntry entryOld = findByPrimaryKey( nId, plugin );
+
+        if ( entryOld == null )
+        {
+            return;
+        }
+
+        // The sub-entries go with their parent
+        for ( IEntry child : findByParentId( nId, plugin ) )
+        {
+            remove( child.getId( ), plugin );
+        }
 
         // Move up all orders in old list
         for ( IEntry entryChangeOrder : findSiblings( entryOld.getIdQuicklinks( ), entryOld.getIdParent( ), plugin ) )
