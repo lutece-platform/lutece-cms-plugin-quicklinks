@@ -124,6 +124,7 @@ public class EntryUrlService implements ImageResourceProvider
         url.addParameter( Parameters.RESOURCE_TYPE, strResourceType );
         url.addParameter( Parameters.RESOURCE_ID, Integer.toString( nEntryUrl ) );
 
-        return url.getUrlWithEntity( );
+        // plain URL: the templates escape it (auto-escaping)
+        return url.getUrl( );
     }
 }
