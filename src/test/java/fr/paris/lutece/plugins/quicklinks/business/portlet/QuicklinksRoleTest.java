@@ -169,6 +169,33 @@ public class QuicklinksRoleTest extends LuteceTestCase
         }
     }
 
+    /**
+     * The page indexer renders the pages without request: the portlet of a role is left out instead of failing, the
+     * portlet without role is still rendered
+     */
+    @Test
+    public void testPortletRenderedWithoutRequestByThePageIndexer( ) throws Exception
+    {
+        String strRestricted = "restricted" + new SecureRandom( ).nextLong( );
+        String strOpen = "open" + new SecureRandom( ).nextLong( );
+        Quicklinks restricted = createQuicklinks( QuicklinksType.PORTLET, ROLE, strRestricted );
+        Quicklinks open = createQuicklinks( QuicklinksType.PORTLET, Quicklinks.ROLE_NONE, strOpen );
+
+        // multi-authentication, as on a site with MyLutece: an unregistered visitor is looked up in the request
+        try ( FakeFrontAuthentication authentication = new FakeFrontAuthentication( true ) )
+        {
+            assertFalse( restricted.isVisible( null ), "without request, the quicklinks of a role should not be visible" );
+            assertTrue( open.isVisible( null ), "without request, the quicklinks without role should stay visible" );
+
+            _portlet = createPortlet( restricted );
+            assertEquals( "", _portlet.getHtmlContent( null ), "the indexer should get an empty portlet for a role" );
+            QuicklinksPortletHome.getInstance( ).remove( _portlet );
+
+            _portlet = createPortlet( open );
+            assertTrue( _portlet.getHtmlContent( null ).contains( strOpen ), "the indexer should get the portlet without role" );
+        }
+    }
+
     private Map<String, Object> include( MockHttpServletRequest request )
     {
         Map<String, Object> rootModel = new HashMap<>( );

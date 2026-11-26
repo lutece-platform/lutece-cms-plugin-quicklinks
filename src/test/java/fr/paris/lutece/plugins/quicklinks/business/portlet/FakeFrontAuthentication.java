@@ -53,6 +53,16 @@ public final class FakeFrontAuthentication implements AutoCloseable
 
     public FakeFrontAuthentication( ) throws ReflectiveOperationException
     {
+        this( false );
+    }
+
+    /**
+     * @param bMultiAuthentication
+     *            true to declare a multi-authentication, as MyLutece does on a site: a visitor not registered in the
+     *            request is then looked up through the HTTP request
+     */
+    public FakeFrontAuthentication( boolean bMultiAuthentication ) throws ReflectiveOperationException
+    {
         _previousService = field( "_authenticationService" ).get( null );
         _bPreviousEnable = field( "_bEnable" ).getBoolean( null );
         _authentication = (LuteceAuthentication) Proxy.newProxyInstance( getClass( ).getClassLoader( ), new Class<?> [ ] {
@@ -73,6 +83,8 @@ public final class FakeFrontAuthentication implements AutoCloseable
                     return proxy == args [0];
                 case "toString":
                     return "FakeFrontAuthentication";
+                case "isMultiAuthenticationSupported":
+                    return bMultiAuthentication;
                 default:
                     return method.getReturnType( ) == boolean.class ? Boolean.FALSE : null;
             }

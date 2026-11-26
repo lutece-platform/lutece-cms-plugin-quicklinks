@@ -192,7 +192,8 @@ public class Quicklinks implements AdminWorkgroupResource, RBACResource, Cloneab
     {
         if ( SecurityService.isAuthenticationEnable( ) && StringUtils.isNotBlank( _strRoleKey ) && !ROLE_NONE.equals( _strRoleKey ) )
         {
-            return SecurityService.getInstance( ).isUserInRole( request, _strRoleKey );
+            // no request when the page is rendered by the page indexer: a quicklinks of a role is left out
+            return ( request != null ) && SecurityService.getInstance( ).isUserInRole( request, _strRoleKey );
         }
 
         return true;
