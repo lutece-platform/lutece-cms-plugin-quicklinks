@@ -38,7 +38,7 @@
 function linkservice(){
 	const showPreview = document.getElementById('show-preview') 
 	showPreview.replaceChildren( );
-	const fen = window.open('${webapp_url?js_string?no_esc}jsp/admin/insert/GetAvailableInsertServices.jsp?input=content&selected_text=quicklinks&mode=0','${i18n('quicklinks.create_entry_url.labelLinkService')?js_string?no_esc}',"toolbar=no, scrollbars=yes, status=yes, location=no, directories=no, menubar=no, left=500, top=200, width=800, height=600");
+	const fen = window.open('${webapp_url?js_string?no_esc}jsp/admin/insert/GetAvailableInsertServices.jsp?input=content&selected_text=&mode=0','${i18n('quicklinks.create_entry_url.labelLinkService')?js_string?no_esc}',"toolbar=no, scrollbars=yes, status=yes, location=no, directories=no, menubar=no, left=500, top=200, width=800, height=600");
 	fen.focus();
 }
 
