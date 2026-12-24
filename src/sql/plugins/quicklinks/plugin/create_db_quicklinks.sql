@@ -15,7 +15,7 @@ DROP TABLE IF EXISTS quicklinks_action;
 -- Table structure for table quicklinks_quicklinks
 --
 CREATE TABLE quicklinks_quicklinks (
-	id_quicklinks int default 0 NOT NULL,
+	id_quicklinks int AUTO_INCREMENT NOT NULL,
 	title_quicklinks varchar(255) NOT NULL,
 	type_quicklinks smallint NOT NULL,
 	role_key varchar(50) default '0' NOT NULL,

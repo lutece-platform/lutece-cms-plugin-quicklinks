@@ -44,15 +44,6 @@ import java.util.Collection;
 public interface IQuicklinksDAO
 {
     /**
-     * Calculate a new primary key to add a new {@link Quicklinks}
-     *
-     * @param plugin
-     *            The {@link Plugin} using this data access service
-     * @return The new key.
-     */
-    int newPrimaryKey( Plugin plugin );
-
-    /**
      * Insert a new record in the table.
      *
      * @param quicklinks
