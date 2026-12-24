@@ -29,7 +29,7 @@ CREATE TABLE quicklinks_quicklinks (
 -- Table structure for table quicklinks_entry
 --
 CREATE TABLE quicklinks_entry (
-	id_entry int default 0 NOT NULL,
+	id_entry int AUTO_INCREMENT NOT NULL,
 	id_quicklinks int default 0 NOT NULL,
 	id_type int default 0 NOT NULL,
 	id_order int default NULL,
