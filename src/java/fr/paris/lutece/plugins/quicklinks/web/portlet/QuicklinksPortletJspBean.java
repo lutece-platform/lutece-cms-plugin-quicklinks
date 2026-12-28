@@ -53,7 +53,8 @@ import fr.paris.lutece.portal.service.message.AdminMessage;
 import fr.paris.lutece.portal.service.message.AdminMessageService;
 import fr.paris.lutece.portal.service.plugin.Plugin;
 import fr.paris.lutece.portal.service.plugin.PluginService;
-import fr.paris.lutece.portal.service.util.AppLogService;
+import org.apache.logging.log4j.LogManager;
+import org.apache.logging.log4j.Logger;
 import fr.paris.lutece.portal.service.workgroup.AdminWorkgroupService;
 import fr.paris.lutece.portal.web.constants.Messages;
 import fr.paris.lutece.portal.web.portlet.PortletJspBean;
@@ -71,6 +72,7 @@ import jakarta.inject.Named;
 @Named
 public class QuicklinksPortletJspBean extends PortletJspBean
 {
+    private static final Logger LOGGER = LogManager.getLogger( );
     private static final long serialVersionUID = -1659013399553752236L;
 
     ////////////////////////////////////////////////////////////////////////////
@@ -221,7 +223,7 @@ public class QuicklinksPortletJspBean extends PortletJspBean
         }
         catch( NumberFormatException ne )
         {
-            AppLogService.error( ne );
+            LOGGER.debug( "The id of the page or of the quicklinks is not a number" );
         }
 
         if ( ( strErrorUrl == null ) && ( nQuicklinksId == -1 ) )
@@ -271,7 +273,7 @@ public class QuicklinksPortletJspBean extends PortletJspBean
         }
         catch( NumberFormatException ne )
         {
-            AppLogService.error( ne );
+            LOGGER.debug( "The id of the portlet or of the quicklinks is not a number" );
         }
 
         QuicklinksPortlet portlet = (QuicklinksPortlet) PortletHome.findByPrimaryKey( nPortletId );
@@ -320,7 +322,7 @@ public class QuicklinksPortletJspBean extends PortletJspBean
         }
         catch( NullPointerException | ClassCastException e )
         {
-            AppLogService.debug( "Unknown quicklinks portlet {}", nPortletId );
+            LOGGER.debug( "Unknown quicklinks portlet {}", nPortletId );
 
             return null;
         }

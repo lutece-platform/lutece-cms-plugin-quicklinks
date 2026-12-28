@@ -43,7 +43,8 @@ import jakarta.servlet.http.HttpServletRequest;
 import fr.paris.lutece.portal.service.plugin.Plugin;
 import fr.paris.lutece.portal.service.rbac.RBACResource;
 import fr.paris.lutece.portal.service.security.SecurityService;
-import fr.paris.lutece.portal.service.util.AppLogService;
+import org.apache.logging.log4j.LogManager;
+import org.apache.logging.log4j.Logger;
 import fr.paris.lutece.portal.service.workgroup.AdminWorkgroupResource;
 import fr.paris.lutece.util.xml.XmlUtil;
 
@@ -54,6 +55,7 @@ import fr.paris.lutece.util.xml.XmlUtil;
  */
 public class Quicklinks implements AdminWorkgroupResource, RBACResource, Cloneable
 {
+    private static final Logger LOGGER = LogManager.getLogger( );
     public static final String RESOURCE_TYPE = "QUICKLINKS_QUICKLINKS_TYPE";
     public static final String ROLE_NONE = "none";
     private static final String TAG_QUICKLINKS = "quicklinks";
@@ -346,7 +348,7 @@ public class Quicklinks implements AdminWorkgroupResource, RBACResource, Cloneab
         }
         catch( CloneNotSupportedException e )
         {
-            AppLogService.error( "Object Quicklinks does not support clone process." );
+            LOGGER.error( "Object Quicklinks does not support clone process." );
         }
 
         // Update title

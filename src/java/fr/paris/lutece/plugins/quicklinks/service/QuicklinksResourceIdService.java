@@ -40,7 +40,8 @@ import fr.paris.lutece.portal.service.rbac.Permission;
 import fr.paris.lutece.portal.service.rbac.ResourceIdService;
 import fr.paris.lutece.portal.service.rbac.ResourceType;
 import fr.paris.lutece.portal.service.rbac.ResourceTypeManager;
-import fr.paris.lutece.portal.service.util.AppLogService;
+import org.apache.logging.log4j.LogManager;
+import org.apache.logging.log4j.Logger;
 import fr.paris.lutece.util.ReferenceList;
 
 import java.util.Locale;
@@ -52,6 +53,7 @@ import java.util.Locale;
  */
 public class QuicklinksResourceIdService extends ResourceIdService
 {
+    private static final Logger LOGGER = LogManager.getLogger( );
     /** Permission for creating a quicklinks */
     public static final String PERMISSION_CREATE = "CREATE";
 
@@ -149,7 +151,7 @@ public class QuicklinksResourceIdService extends ResourceIdService
         }
         catch( NumberFormatException ne )
         {
-            AppLogService.error( ne );
+            LOGGER.debug( "The id of a quicklinks is not a number" );
         }
 
         Quicklinks quicklinks = QuicklinksHome.findByPrimaryKey( nIdQuicklinks, PluginService.getPlugin( QuicklinksPlugin.PLUGIN_NAME ) );

@@ -34,7 +34,8 @@
 package fr.paris.lutece.plugins.quicklinks.business;
 
 import fr.paris.lutece.portal.service.plugin.Plugin;
-import fr.paris.lutece.portal.service.util.AppLogService;
+import org.apache.logging.log4j.LogManager;
+import org.apache.logging.log4j.Logger;
 import fr.paris.lutece.util.sql.DAOUtil;
 
 import java.sql.Statement;
@@ -50,6 +51,7 @@ import jakarta.enterprise.context.ApplicationScoped;
 @ApplicationScoped
 public class EntryDAO implements IEntryDAO
 {
+    private static final Logger LOGGER = LogManager.getLogger( );
     private static final String SQL_QUERY_FIND_BY_PRIMARY_KEY = "SELECT id_entry,id_quicklinks,id_type,id_order,id_parent "
             + "FROM quicklinks_entry WHERE id_entry = ? ";
     private static final String SQL_QUERY_INSERT = " INSERT INTO quicklinks_entry ( id_quicklinks, id_type, "
@@ -249,7 +251,7 @@ public class EntryDAO implements IEntryDAO
 
         strSQL += SQL_QUERY_SELECT_BY_FILTER_ORDER_BY;
 
-        AppLogService.debug( "Sql query Entry filter : {}", strSQL );
+        LOGGER.debug( "Sql query Entry filter : {}", strSQL );
 
         DAOUtil daoUtil = new DAOUtil( strSQL, plugin );
         int nIndex = 1;
@@ -257,35 +259,35 @@ public class EntryDAO implements IEntryDAO
         if ( filter.getId( ) != EntryFilter.UNUSED_ATTRIBUTE_VALUE )
         {
             daoUtil.setInt( nIndex, filter.getId( ) );
-            AppLogService.debug( "{}{} (getId) = {}", PARAM, nIndex, filter.getId( ) );
+            LOGGER.debug( "{}{} (getId) = {}", PARAM, nIndex, filter.getId( ) );
             nIndex++;
         }
 
         if ( filter.getIdQuicklinks( ) != EntryFilter.UNUSED_ATTRIBUTE_VALUE )
         {
             daoUtil.setInt( nIndex, filter.getIdQuicklinks( ) );
-            AppLogService.debug( "{}{} (getIdQuicklinks) = {}", PARAM, nIndex, filter.getIdQuicklinks( ) );
+            LOGGER.debug( "{}{} (getIdQuicklinks) = {}", PARAM, nIndex, filter.getIdQuicklinks( ) );
             nIndex++;
         }
 
         if ( filter.getIdType( ) != EntryFilter.UNUSED_ATTRIBUTE_VALUE )
         {
             daoUtil.setInt( nIndex, filter.getIdType( ) );
-            AppLogService.debug( "{}{} (getIdType) = {}", PARAM, nIndex, filter.getIdType( ) );
+            LOGGER.debug( "{}{} (getIdType) = {}", PARAM, nIndex, filter.getIdType( ) );
             nIndex++;
         }
 
         if ( filter.getIdOrder( ) != EntryFilter.UNUSED_ATTRIBUTE_VALUE )
         {
             daoUtil.setInt( nIndex, filter.getIdOrder( ) );
-            AppLogService.debug( "{}{} (getIdOrder) = {}", PARAM, nIndex, filter.getIdOrder( ) );
+            LOGGER.debug( "{}{} (getIdOrder) = {}", PARAM, nIndex, filter.getIdOrder( ) );
             nIndex++;
         }
 
         if ( filter.getIdParent( ) != EntryFilter.UNUSED_ATTRIBUTE_VALUE )
         {
             daoUtil.setInt( nIndex, filter.getIdParent( ) );
-            AppLogService.debug( "{}{} (getIdParent) = {}", PARAM, nIndex, filter.getIdParent( ) );
+            LOGGER.debug( "{}{} (getIdParent) = {}", PARAM, nIndex, filter.getIdParent( ) );
         }
         return daoUtil;
     }

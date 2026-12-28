@@ -34,7 +34,8 @@
 package fr.paris.lutece.plugins.quicklinks.business;
 
 import fr.paris.lutece.portal.service.plugin.Plugin;
-import fr.paris.lutece.portal.service.util.AppLogService;
+import org.apache.logging.log4j.LogManager;
+import org.apache.logging.log4j.Logger;
 import fr.paris.lutece.util.sql.DAOUtil;
 
 import java.sql.Statement;
@@ -50,6 +51,7 @@ import jakarta.enterprise.context.ApplicationScoped;
 @ApplicationScoped
 public final class QuicklinksDAO implements IQuicklinksDAO
 {
+    private static final Logger LOGGER = LogManager.getLogger( );
     private static final String SQL_QUERY_SELECT = " SELECT id_quicklinks, title_quicklinks, type_quicklinks, "
             + "role_key, workgroup_key, is_enabled, css_style FROM quicklinks_quicklinks WHERE id_quicklinks = ?";
     private static final String SQL_QUERY_INSERT = " INSERT INTO quicklinks_quicklinks ( title_quicklinks, "
@@ -286,7 +288,7 @@ public final class QuicklinksDAO implements IQuicklinksDAO
             strSQL += SQL_QUERY_SELECT_BY_FILTER_WHERE + sbWhere.toString( );
         }
 
-        AppLogService.debug( "Sql query Quicklinks filter : {}", strSQL );
+        LOGGER.debug( "Sql query Quicklinks filter : {}", strSQL );
 
         DAOUtil daoUtil = new DAOUtil( strSQL, plugin );
         int nIndex = 1;
@@ -296,7 +298,7 @@ public final class QuicklinksDAO implements IQuicklinksDAO
             for ( String strRoleKey : filter.getRoleKeys( ) )
             {
                 daoUtil.setString( nIndex, strRoleKey );
-                AppLogService.debug( "{}{} (getRoleKey) = {}", PARAM, nIndex, filter.getRoleKeys( ) );
+                LOGGER.debug( "{}{} (getRoleKey) = {}", PARAM, nIndex, filter.getRoleKeys( ) );
                 nIndex++;
             }
         }
@@ -304,21 +306,21 @@ public final class QuicklinksDAO implements IQuicklinksDAO
         if ( filter.getType( ) != null )
         {
             daoUtil.setInt( nIndex, filter.getType( ).getValue( ) );
-            AppLogService.debug( "{}{} (getType) = {} (value int : {})", PARAM, nIndex, filter.getType( ), filter.getType( ).getValue( ) );
+            LOGGER.debug( "{}{} (getType) = {} (value int : {})", PARAM, nIndex, filter.getType( ), filter.getType( ).getValue( ) );
             nIndex++;
         }
 
         if ( filter.isEnabled( ) != null )
         {
             daoUtil.setBoolean( nIndex, filter.isEnabled( ) );
-            AppLogService.debug( "{}{} (isEnabled) = {}", PARAM, nIndex, filter.isEnabled( ) );
+            LOGGER.debug( "{}{} (isEnabled) = {}", PARAM, nIndex, filter.isEnabled( ) );
             nIndex++;
         }
 
         if ( filter.getWorkgroup( ) != null )
         {
             daoUtil.setString( nIndex, filter.getWorkgroup( ) );
-            AppLogService.debug( "{}{} (getWorkgroup) = {}", PARAM, nIndex, filter.getWorkgroup( ) );
+            LOGGER.debug( "{}{} (getWorkgroup) = {}", PARAM, nIndex, filter.getWorkgroup( ) );
         }
 
         return daoUtil;

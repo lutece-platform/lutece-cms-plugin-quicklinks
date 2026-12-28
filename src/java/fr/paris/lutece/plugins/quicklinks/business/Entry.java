@@ -41,10 +41,12 @@ import java.util.Map;
 import jakarta.servlet.http.HttpServletRequest;
 
 import fr.paris.lutece.portal.service.plugin.Plugin;
-import fr.paris.lutece.portal.service.util.AppLogService;
+import org.apache.logging.log4j.LogManager;
+import org.apache.logging.log4j.Logger;
 
 public class Entry implements IEntry, Cloneable
 {
+    private static final Logger LOGGER = LogManager.getLogger( );
     private static final String EMPTY_STRING = "";
     private int _nIdQuicklinks;
     private int _nId;
@@ -213,7 +215,7 @@ public class Entry implements IEntry, Cloneable
         }
         catch( CloneNotSupportedException e )
         {
-            AppLogService.error( "Object Entry does not support clone process." );
+            LOGGER.error( "Object Entry does not support clone process." );
         }
 
         // Update title

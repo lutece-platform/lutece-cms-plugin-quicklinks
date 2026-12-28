@@ -34,7 +34,8 @@
 package fr.paris.lutece.plugins.quicklinks.business;
 
 import fr.paris.lutece.portal.service.plugin.Plugin;
-import fr.paris.lutece.portal.service.util.AppLogService;
+import org.apache.logging.log4j.LogManager;
+import org.apache.logging.log4j.Logger;
 
 /**
  * The class Entry Select option
@@ -42,6 +43,7 @@ import fr.paris.lutece.portal.service.util.AppLogService;
  */
 public class EntrySelectOption
 {
+    private static final Logger LOGGER = LogManager.getLogger( );
     private static final String EMPTY_STRING = "";
 
     // Attributes
@@ -115,7 +117,7 @@ public class EntrySelectOption
         }
         catch( CloneNotSupportedException e )
         {
-            AppLogService.error( "Object EntrySelectOption does not support clone process." );
+            LOGGER.error( "Object EntrySelectOption does not support clone process." );
         }
 
         // Update title

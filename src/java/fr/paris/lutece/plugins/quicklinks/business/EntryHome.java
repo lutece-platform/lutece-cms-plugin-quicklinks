@@ -39,7 +39,8 @@ import java.util.Collection;
 import fr.paris.lutece.plugins.quicklinks.business.portlet.QuicklinksPortletHome;
 import fr.paris.lutece.portal.service.plugin.Plugin;
 import jakarta.enterprise.inject.spi.CDI;
-import fr.paris.lutece.portal.service.util.AppLogService;
+import org.apache.logging.log4j.LogManager;
+import org.apache.logging.log4j.Logger;
 import fr.paris.lutece.util.ReferenceList;
 
 /**
@@ -49,6 +50,7 @@ import fr.paris.lutece.util.ReferenceList;
  */
 public final class EntryHome
 {
+    private static final Logger LOGGER = LogManager.getLogger( );
     public static final int FIRST_ORDER = 0;
     public static final int ROOT_PARENT_ID = 0;
     protected static final int STEP = 1;
@@ -103,7 +105,7 @@ public final class EntryHome
         }
         catch ( ReflectiveOperationException e )
         {
-            AppLogService.error( e );
+            LOGGER.error( "The class {} of a quicklinks entry type cannot be created", entryType.getClassName( ), e );
             return null;
         }
 
@@ -357,7 +359,7 @@ public final class EntryHome
         catch ( ReflectiveOperationException e )
         {
             // class doesn't exist
-            AppLogService.error( e );
+            LOGGER.error( "The class {} of a quicklinks entry type cannot be created", entry.getEntryType( ).getClassName( ), e );
 
             return null;
         }
